@@ -101,6 +101,6 @@ const NAV_MENU = [
 
 // 页脚配置
 const FOOTER_INFO = {
-  copyright: "© 2026 Huawei. All rights reserved.",
+  copyright: "© 2026 Rosen. All rights reserved.",
   slogan: "用技术创造价值，用投资发现未来"
 };
