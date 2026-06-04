@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huawei - 全栈开发者 / AI 开发者 / 投资者</title>
+  <meta name="description" content="专注于 AI 应用开发、数据分析和投资研究的全栈开发者个人主页">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-inter overflow-x-hidden">
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#hero" class="text-2xl font-bold gradient-text">Huawei</a>
+      
+      <!-- 桌面端菜单 -->
+      <div class="hidden md:flex space-x-8">
+        <a href="#about" class="nav-link">关于我</a>
+        <a href="#skills" class="nav-link">技能</a>
+        <a href="#projects" class="nav-link">作品</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </div>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 bg-opacity-95 backdrop-filter backdrop-blur-lg">
+      <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+        <a href="#about" class="nav-link-mobile">关于我</a>
+        <a href="#skills" class="nav-link-mobile">技能</a>
+        <a href="#projects" class="nav-link-mobile">作品</a>
+        <a href="#contact" class="nav-link-mobile">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 英雄区域 -->
+  <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- 背景装饰 -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-20 left-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+      <div class="absolute top-40 right-10 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+      <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 z-10 text-center">
+      <!-- 头像 -->
+      <div class="mb-8 relative inline-block">
+        <div class="w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-purple-500 p-1 animate-float">
+          <img src="assets/images/avatar.jpg" 
+               alt="Huawei 的头像" 
+               class="w-full h-full object-cover rounded-full"
+               onerror="this.src='https://placehold.co/400x400/6366f1/ffffff?text=H'">
+        </div>
+        <div class="absolute -bottom-2 -right-2 bg-green-500 w-8 h-8 rounded-full border-4 border-gray-900 flex items-center justify-center">
+          <i class="fas fa-check text-white text-sm"></i>
+        </div>
+      </div>
+      
+      <!-- 姓名 -->
+      <h1 class="text-5xl md:text-7xl font-bold mb-4 gradient-text animate-fade-in">
+        Huawei
+      </h1>
+      
+      <!-- 职位描述（打字机效果） -->
+      <div class="text-xl md:text-2xl text-gray-300 mb-8 h-8">
+        <span id="typing-text"></span>
+        <span class="typing-cursor">|</span>
+      </div>
+      
+      <!-- 社交媒体链接 -->
+      <div class="flex justify-center space-x-6 mb-12">
+        <a href="https://github.com" target="_blank" rel="noopener" 
+           class="social-icon" title="GitHub">
+          <i class="fab fa-github text-3xl"></i>
+        </a>
+        <a href="mailto:your@email.com" 
+           class="social-icon" title="邮箱">
+          <i class="fas fa-envelope text-3xl"></i>
+        </a>
+        <a href="#" target="_blank" rel="noopener" 
+           class="social-icon" title="LinkedIn">
+          <i class="fab fa-linkedin text-3xl"></i>
+        </a>
+        <a href="#" target="_blank" rel="noopener" 
+           class="social-icon" title="Twitter">
+          <i class="fab fa-twitter text-3xl"></i>
+        </a>
+      </div>
+      
+      <!-- 向下滚动提示 -->
+      <div class="animate-bounce">
+        <a href="#about" class="text-gray-400 hover:text-white transition-colors">
+          <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我区域 -->
+  <section id="about" class="py-20 relative">
+    <div class="container mx-auto px-6">
+      <h2 class="section-title" data-aos="fade-up">关于我</h2>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- 左侧：个人简介 -->
+        <div class="space-y-6" data-aos="fade-right">
+          <div class="glass-card p-6">
+            <p class="text-gray-300 leading-relaxed mb-4">
+              专注于 AI 应用开发、数据分析和投资研究，拥有丰富的全栈开发经验。
+            </p>
+            <p class="text-gray-300 leading-relaxed mb-4">
+              开发并维护深圳中考智能志愿填报系统 V7.7，采用 V9 推荐算法，支持动态区间扩展和均匀采样。
+            </p>
+            <p class="text-gray-300 leading-relaxed mb-4">
+              同时承担政府项目监管系统的实际开发工作，具备 AI 基线提取功能，使用 Zhipu/DeepSeek API。
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+              热衷于技术创新，目前正在学习 AI Agent 开发，并独立开发 Super Mario 网页游戏。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 右侧：快速信息卡片 -->
+        <div data-aos="fade-left">
+          <div class="glass-card p-8">
+            <h3 class="text-2xl font-semibold mb-6 gradient-text">快速信息</h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-full bg-purple-500 bg-opacity-20 flex items-center justify-center">
+                  <i class="fas fa-map-marker-alt text-purple-400"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">位置</p>
+                  <p class="text-white font-medium">深圳</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-full bg-blue-500 bg-opacity-20 flex items-center justify-center">
+                  <i class="fas fa-briefcase text-blue-400"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">职业</p>
+                  <p class="text-white font-medium">全栈开发者 / AI 开发者</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-full bg-green-500 bg-opacity-20 flex items-center justify-center">
+                  <i class="fas fa-heart text-green-400"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">兴趣</p>
+                  <p class="text-white font-medium">AI应用、投资分析、游戏开发</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-full bg-yellow-500 bg-opacity-20 flex items-center justify-center">
+                  <i class="fas fa-clock text-yellow-400"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">经验</p>
+                  <p class="text-white font-medium">多年全栈开发经验</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 下载简历按钮 -->
+            <a href="#" class="mt-8 inline-block px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white font-medium hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300">
+              <i class="fas fa-download mr-2"></i>下载简历
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能标签云区域 -->
+  <section id="skills" class="py-20 relative">
+    <div class="container mx-auto px-6">
+      <h2 class="section-title" data-aos="fade-up">技能特长</h2>
+      
+      <div class="text-center mb-12" data-aos="fade-up">
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          拥有全栈开发能力，精通多种编程语言和开发工具，专注于 AI 应用开发和数据分析
+        </p>
+      </div>
+      
+      <!-- 技能标签云 -->
+      <div class="skills-cloud-container" data-aos="fade-up">
+        <div id="skills-cloud" class="relative w-full h-96 md:h-128">
+          <!-- 技能标签将通过 JavaScript 动态生成 -->
+        </div>
+      </div>
+      
+      <!-- 技能分类图例 -->
+      <div class="flex flex-wrap justify-center gap-6 mt-12" data-aos="fade-up">
+        <div class="flex items-center space-x-2">
+          <span class="w-4 h-4 rounded-full bg-green-400"></span>
+          <span class="text-gray-300">前端开发</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-4 h-4 rounded-full bg-purple-400"></span>
+          <span class="text-gray-300">后端开发</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-4 h-4 rounded-full bg-red-400"></span>
+          <span class="text-gray-300">AI / LLM</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-4 h-4 rounded-full bg-yellow-400"></span>
+          <span class="text-gray-300">工具链</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="w-4 h-4 rounded-full bg-teal-400"></span>
+          <span class="text-gray-300">投资分析</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品展示区域 -->
+  <section id="projects" class="py-20 relative">
+    <div class="container mx-auto px-6">
+      <h2 class="section-title" data-aos="fade-up">作品展示</h2>
+      
+      <div class="text-center mb-12" data-aos="fade-up">
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          以下是我参与开发的项目，涵盖智能填报系统、政府监管系统、游戏开发等多个领域
+        </p>
+      </div>
+      
+      <!-- 项目网格 -->
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 项目卡片将通过 JavaScript 动态生成 -->
+      </div>
+      
+      <!-- 查看全部项目按钮 -->
+      <div class="text-center mt-12" data-aos="fade-up">
+        <a href="https://github.com" target="_blank" rel="noopener" 
+           class="inline-block px-8 py-3 border-2 border-purple-500 text-purple-400 rounded-full font-medium hover:bg-purple-500 hover:text-white transition-all duration-300">
+          <i class="fab fa-github mr-2"></i>查看全部项目
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系区域 -->
+  <section id="contact" class="py-20 relative">
+    <div class="container mx-auto px-6">
+      <h2 class="section-title" data-aos="fade-up">联系我</h2>
+      
+      <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+        <p class="text-gray-300 text-lg mb-8">
+          如果您对我的项目感兴趣，或者有任何合作机会，欢迎随时联系我！
+        </p>
+        
+        <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+          <a href="mailto:your@email.com" 
+             class="inline-flex items-center space-x-3 px-6 py-4 glass-card hover:border-purple-500 transition-all duration-300">
+            <i class="fas fa-envelope text-2xl text-purple-400"></i>
+            <div class="text-left">
+              <p class="text-gray-400 text-sm">邮箱</p>
+              <p class="text-white font-medium">your@email.com</p>
+            </div>
+          </a>
+          
+          <a href="https://github.com" target="_blank" rel="noopener"
+             class="inline-flex items-center space-x-3 px-6 py-4 glass-card hover:border-purple-500 transition-all duration-300">
+            <i class="fab fa-github text-2xl text-purple-400"></i>
+            <div class="text-left">
+              <p class="text-gray-400 text-sm">GitHub</p>
+              <p class="text-white font-medium">@huawei</p>
+            </div>
+          </a>
+          
+          <a href="#" target="_blank" rel="noopener"
+             class="inline-flex items-center space-x-3 px-6 py-4 glass-card hover:border-purple-500 transition-all duration-300">
+            <i class="fas fa-phone text-2xl text-purple-400"></i>
+            <div class="text-left">
+              <p class="text-gray-400 text-sm">电话</p>
+              <p class="text-white font-medium">请联系我获取</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="py-8 border-t border-gray-800">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <p class="text-gray-400 text-sm" id="footer-copyright">
+            © 2026 Huawei. All rights reserved.
+          </p>
+          <p class="text-gray-500 text-xs mt-1" id="footer-slogan">
+            用技术创造价值，用投资发现未来
+          </p>
+        </div>
+        
+        <div class="flex space-x-6">
+          <a href="https://github.com" target="_blank" rel="noopener" 
+             class="text-gray-400 hover:text-white transition-colors">
+            <i class="fab fa-github text-xl"></i>
+          </a>
+          <a href="mailto:your@email.com" 
+             class="text-gray-400 hover:text-white transition-colors">
+            <i class="fas fa-envelope text-xl"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener" 
+             class="text-gray-400 hover:text-white transition-colors">
+            <i class="fab fa-linkedin text-xl"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener" 
+             class="text-gray-400 hover:text-white transition-colors">
+            <i class="fab fa-twitter text-xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-purple-500 text-white shadow-lg hidden items-center justify-center hover:bg-purple-600 transition-all duration-300 z-50">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
